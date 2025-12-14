@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heiz Digital</title>
+<style>
+body{background:#f2f2f7;font-family:Poppins}
+.card{max-width:380px;margin:auto;background:#fff;padding:20px;border-radius:20px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<input id="name" placeholder="Nama">
+<input id="user" placeholder="@username telegram">
+<select id="product"></select>
+<div id="price">Rp -</div>
+<input type="file" id="proof">
+<button onclick="pay()">KIRIM BUKTI</button>
+</div>
+
+<script>
+const product = document.getElementById("product");
+const price = document.getElementById("price");
+
+fetch("/products").then(r=>r.json()).then(d=>{
+  for(let p in d){
+    let o=document.createElement("option");
+    o.value=p;
+    o.textContent=p;
+    product.appendChild(o);
+  }
+});
+
+product.onchange=()=>{
+  fetch("/products").then(r=>r.json()).then(d=>{
+    price.textContent="Rp "+d[product.value].price;
+  });
+}
+
+function pay(){
+  const fd=new FormData();
+  fd.append("name",name.value);
+  fd.append("username",user.value);
+  fd.append("product",product.value);
+  fd.append("proof",proof.files[0]);
+
+  fetch("/order",{method:"POST",body:fd})
+  .then(r=>r.json())
+  .then(d=>{
+    alert("Terkirim, ID: "+d.id+"\nAdmin: /confirm "+d.id);
+  });
+}
+</script>
+</body>
+</html>

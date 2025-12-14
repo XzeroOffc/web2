@@ -1,0 +1,5 @@
+{
+  "Panel 1 GB": { "price": 500, "content": "Akun Panel 1GB\nUser: xxx\nPass: xxx" },
+  "Panel 2 GB": { "price": 1000, "content": "Akun Panel 2GB\nUser: xxx\nPass: xxx" },
+  "Script Premium": { "price": 25000, "content": "Link Script: https://example.com" }
+}
